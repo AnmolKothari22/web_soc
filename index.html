@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styler.css">
+    <title>Login Page</title>
+</head>
+<body id="bd">
+    
+    <div id="nav">
+        <a href="" class="nav_ele">Home</a>
+        <a href="" class="nav_ele">about</a>
+        <a href="" class ="nav_ele">sign-up</a> 
+        <div id="LOG">WORD GUESSER</div>
+       
+    </div>
+   
+
+    <div id="form">
+        <div class="stra" style="font-size: 32px;">
+            
+            LOGIN FORM
+            
+        </div>
+
+        <div class="stra">
+            <div>Username:</div>
+           <input type="text" id="username">
+        </div>
+
+        <div class="stra">
+            <div>Pasword: </div>
+            <input type="password" id="password">
+        </div>
+
+        <div class="stra">
+            <button id="submitt" style="color: black; border-radius: 20px; min-width:80px; background-color: rgb(240, 173, 234);" >Submit</button>
+        </div>
+        <div></div>
+
+    </div>
+
+    <div id="message"></div>
+    
+
+
+</body>
+
+<script>
+
+    document.getElementById("submitt").addEventListener("click",()=>{
+
+        const name=document.getElementById("username").value;
+        const password=document.getElementById("password").value;
+
+        fetch("/login",{
+            method:"POST",
+            credentials:"include",
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, password })
+        })
+
+        .then(data=>data.json())
+        .then(data => {
+                if(data.mess){
+                    document.getElementById("message").innerText=data.mess;
+                    document.getElementById("message").style.color="red";
+                }
+                else{
+                    window.location.href = data.redirect;
+                }
+            });
+
+    })
+
+
+</script>
+
+
+
+</html>

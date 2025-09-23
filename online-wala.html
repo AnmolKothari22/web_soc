@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="stylesheet" href="styler.css">
+    <title>Document</title>
+</head>
+<body id="bd">
+
+    <!-- pop up code -->
+    <div class="popup-overlay" id="popupOverlay" >
+    <div class="popup-content" id="popupContent">
+        <h2 style="color: black;">other player has 2 min to join :</h2>
+        <p id="timer" style="color: black; font-size: 40px; justify-self: center;">0</p>
+    </div>
+    </div>
+   
+     <div class="popup-overlay" id="popupOverlay2" >
+    <div class="popup-content" id="popupContent2">
+        <h2 style="color: black;" id="popup-statement">other player won</h2>
+        <button id="retry" style=" align-self:center ;color: black; border-radius: 20px; background-color: rgb(240, 173, 234); margin-top:20px ; padding: 10px; font-size: 16px; ">retry</button>
+        <button id="exit" style=" align-self:center ;color: black; border-radius: 20px; background-color: rgb(240, 173, 234); margin-top:20px ; padding: 10px; font-size: 16px; ">EXIT</button>
+    </div>
+    </div>
+    <!--pop up ends here-->
+
+    <div id="nav">
+        <a href="" class="nav_ele">Home</a>
+        <a href="" class="nav_ele">about</a>
+        <a href="" class ="nav_ele">sign-up</a> 
+        <div id="LOG">WORD GUESSER</div>
+    </div>
+
+    <div style="align-self: center; font-size: 32px;">5 LETTER WORD!! YOU GOT 5 TRIES!!LETS GOO!!</div>
+
+    <div style="align-self: center;" id="adder" ></div>
+
+     <div id="form2">
+        <div class="stra">
+            <div style="font-size: 24px; color: aqua;" id="lab">
+                Try 1:
+            </div>
+            <input type="text" id="inp1">
+        </div>
+        <button style=" align-self:center ;color: black; border-radius: 20px; background-color: rgb(240, 173, 234); margin-top:20px ; padding: 10px; font-size: 16px; " id="submit">
+            Submit try
+        </button>
+
+
+    </div>
+    <div style="color: rgb(139, 15, 15); align-self: center; font-size: 30px;" id="shower"></div>
+    
+</body>
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+    //timer and pop up
+
+    const socks=io();
+     socks.emit("create-room",localStorage.getItem("room_name"));
+
+    socks.on("other_won",()=>{
+        const popupOverlay2 = document.getElementById('popupOverlay2');
+        popupOverlay2.style.display = 'block';
+        const popupstatement2=document.getElementById('popup-statement');
+        popupstatement2.innerText="other won!";
+
+    })
+
+    const popupOverlay = document.getElementById('popupOverlay');
+    popupOverlay.style.display = 'block';
+    
+    const tim=document.getElementById("timer");
+    
+
+   
+    startT = Date.now();
+    localStorage.setItem('startTime', startT);
+    console.log(startT);
+  
+
+    const interval=setInterval(() => {
+      const now = Date.now();
+      const elapsedSeconds = Math.floor((now - localStorage.getItem('startTime')) / 1000);
+      tim.innerText = elapsedSeconds;
+
+      if (elapsedSeconds > 60) {
+        popupOverlay.style.display = 'none';
+        clearInterval(interval); // stop the timer
+        console.log("current: "+Date.now());
+      } else {
+        tim.innerText = elapsedSeconds;
+      }
+    }, 1000);
+
+
+    socks.on("startgame", ()=>{
+
+        console.log("yes i received");
+        
+        popupOverlay.style.display = 'none';
+        clearInterval(interval);
+    });
+
+
+  
+
+
+
+</script>
+
+
+
+<script>
+
+   let inp=document.getElementById("inp1");
+   let s=1;
+   const word="SHEEP";
+   
+   const set=new Set();
+
+   for(let i=0;i<5;i++){
+    set.add(word[i]);
+   }
+
+
+   inp.addEventListener("input",(ev)=>{
+       
+        const st=ev.target.value;
+        if( st.length>5){
+            const up = st.slice(0,5);
+            ev.target.value=up;
+            document.getElementById("shower").innerText="dont  type more then 5 letters!!";
+        }
+
+        else{
+            const up = ev.target.value.toUpperCase();
+            ev.target.value = up;
+            document.getElementById("shower").innerText="";
+        }
+   });
+
+
+   document.getElementById("submit").addEventListener("click",()=>{
+    s++;
+    
+
+    const st=document.getElementById("inp1").value;
+    
+    if(st.length<5){
+        document.getElementById("shower").innerText="plz type only 5 letter word";
+        console.log("hii");
+        return;
+    }
+
+    document.getElementById("inp1").value="";
+    const master=document.createElement("div");
+    master.style.width="160px";
+    master.style.display="flex";
+    master.style.background="rgba( 255, 255, 255, 0.25 )";
+    master.style.filter="blur(10)";
+
+    master.style.justifyContent="space-around"
+    let co=0;
+
+   for(let index=0;index<5;index++){
+        
+        const tem=document.createElement("div");
+        tem.style.fontSize="24px";
+        tem.innerText=st[index];
+        if(word[index]==st[index]){
+            tem.style.color="green";
+            co++;
+        }
+        else if(set.has(st[index])){
+            tem.style.color="blue";
+        }
+        master.appendChild(tem);
+        console.log(tem);
+      
+   }
+
+    if(co==5){
+        inp.value="";
+        const popupOverlay2 = document.getElementById('popupOverlay2');
+        popupOverlay2.style.display = 'block';
+        const popupstatement2=document.getElementById('popup-statement');
+        popupstatement2.innerText="YOU WON! click retry";
+        socks.emit("won",localStorage.getItem("room_name"));
+        return;
+
+   }
+
+    document.getElementById("lab").innerText="TRY "+s+":";
+    document.getElementById("adder").appendChild(master);
+
+    if(s>5){
+        inp.value="";
+        const popupOverlay2 = document.getElementById('popupOverlay2');
+        popupOverlay2.style.display = 'block';
+    }
+
+
+   })
+
+
+
+</script>
+
+
+<script>
+
+    document.getElementById("exit").addEventListener("click",()=>{
+
+        window.location.href="/roomwala.html";
+
+    })
+
+
+</script>
+
+
+
+
+</html>

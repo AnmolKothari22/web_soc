@@ -1,0 +1,193 @@
+
+*{
+    color: rgb(255, 255, 255);
+    
+}
+
+input{
+    color: black;
+}
+
+
+
+
+#bd{
+    background:linear-gradient(to right,rgb(236, 125, 144),rgb(90, 90, 230));
+    display: flex;
+    flex-direction: column;
+    row-gap: 4rem;
+
+}
+
+
+
+#nav {
+
+   
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 3px 0px;
+    border-style:solid;
+    border-color: rgb(255, 255, 255);
+    border-radius: 30px;
+  
+}
+
+
+.nav_ele{
+    text-decoration: none;
+    height: 100%;
+    display: flex;
+    align-items: center;
+
+  
+    padding:0px 1rem;
+    
+    
+}
+
+#LOG{
+    margin-left: auto;
+    margin-right: 10px;
+    color: rgb(245, 232, 47);
+
+    font-size: 24px;
+
+}
+
+.nav_ele:hover{
+ 
+    scale: 1.2;
+    color: rgb(171, 255, 255)
+}
+
+
+#form{
+    align-self: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    
+    border-style: solid;
+    border-radius: 32px;
+    border-width: 5px;
+    backdrop-filter: blur(10px);
+    background: rgba( 255, 255, 255, 0.25 );
+    box-shadow: 0 8px 32px 0 rgba( 31, 38, 135, 0.37 );
+
+    min-width: 320px;
+    min-height:300px ;
+}
+
+#form2{
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-style: solid;
+    border-radius: 32px;
+    border-width: 3px;
+    backdrop-filter: blur(10px);
+    background: rgba( 255, 255, 255, 0.25 );
+    box-shadow: 0 8px 32px 0 rgba( 31, 38, 135, 0.37 );
+    min-width: 300px;
+    padding: 16px;
+    
+}
+
+.stra{
+   
+    justify-self: center;
+    display: flex;
+    color: rgb(171, 255, 255);
+    justify-content: space-around;
+    
+
+}
+
+
+#chose{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+
+
+.card1{
+
+    height: 24rem;
+    width: 16rem;;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-style: ridge;
+    border-radius: 60px;
+    background-image: url("https://cdn-thumbs.ohmyprints.net/1/455d75775ef5930819d77a9219257a74/817x600/thumbnail/fit.jpg");
+    filter:opacity(0.8);
+}
+
+.card1:hover{
+ 
+    scale: 1.02;
+    border-color: pink;
+    filter:brightness(1.7);
+   
+}
+
+#inp1{
+
+    font-size: 20px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    opacity: 0.6;
+    color: rgb(0, 0, 0);
+    width: 5rem;
+
+}
+
+
+
+
+
+.popup-overlay {
+    color: black;
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999; /* Ensure it's on top */
+}
+
+.popup-content {
+    color: black;
+    background:linear-gradient(to right,rgb(236, 125, 144),rgb(90, 90, 230));
+    padding: 20px;
+    border-radius: 8px;
+    border-color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#popupOverlay2{
+    display: none; 
+}
+
+
+
+
+
+
+
+
+
+
+
+

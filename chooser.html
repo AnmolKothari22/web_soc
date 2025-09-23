@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styler.css">
+    <title>Document</title>
+</head>
+<body id="bd">
+
+    <div id="nav">
+        <a href="" class="nav_ele">Home</a>
+        <a href="" class="nav_ele">about</a>
+        <a href="" class ="nav_ele">sign-up</a> 
+        <div id="LOG">WORD GUESSER</div>
+    </div>
+
+    <div id="chose">
+        <div class="card1" style="background-image:linear-gradient( rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url(https://m.media-amazon.com/images/I/61KBNVEfxcL._UF1000,1000_QL80_.jpg);" id="solo">
+            TRY SOLO
+        </div>
+
+
+        <div class="card1" id="multi" style="background-image:url(https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0bd5c027-eca8-49b0-9652-3456d2922745/db8n5u5-3442f8d5-7b0b-4117-99b0-505089ba8bea.jpg/v1/fill/w_1024,h_1821,q_75,strp/leo_messi___lockscreen_edit_by_danialgfx_db8n5u5-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTgyMSIsInBhdGgiOiJcL2ZcLzBiZDVjMDI3LWVjYTgtNDliMC05NjUyLTM0NTZkMjkyMjc0NVwvZGI4bjV1NS0zNDQyZjhkNS03YjBiLTQxMTctOTliMC01MDUwODliYThiZWEuanBnIiwid2lkdGgiOiI8PTEwMjQifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.jjjla-ppy8QUXXt6GsAktFIJPbdn1Inm9cw--GmR3q0) ;">
+            ONLINE MODE
+        </div>
+      
+        
+    </div>
+
+
+
+</body>
+<script>
+
+    document.getElementById("solo").addEventListener("click",()=>{
+
+        fetch("/solo")
+        .then(res=>res.json())
+        .then(data=>{
+            window.location.href=data.redirect;
+        })
+
+    })
+
+    document.getElementById("multi").addEventListener("click",()=>{
+
+        fetch("/multi",{
+            method: "GET",
+            credentials: "include" 
+        })
+        .then(res=>res.json())
+        .then(data=>{
+            window.location.href=data.redirect;
+        })
+
+    })
+
+
+
+
+</script>
+
+
+</html>

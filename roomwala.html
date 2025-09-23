@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="styler.css">
+    <title>Document</title>
+</head>
+<body id="bd">
+     <div id="nav">
+        <a href="" class="nav_ele">Home</a>
+        <a href="" class="nav_ele">about</a>
+        <a href="" class ="nav_ele">sign-up</a> 
+        <div id="LOG">WORD GUESSER</div>
+    </div>
+
+    
+    <div id="chose">
+        <div class="card1" id="join_room" style="background-image:linear-gradient( rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgJYf9u7LSg74aTUBSXVLjAseSwut0Ght5rQ&s);">
+            Join room
+        </div>
+
+
+        <div class="card1" id="create_room" style="background-image:linear-gradient( rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url(https://chrislema.co/wp-content/uploads/creating-something-from-nothing.png) ;">
+            Create room
+        </div>
+      
+    </div>
+
+    
+</body>
+
+<script>
+
+     document.getElementById("join_room").addEventListener("click",()=>{
+
+        fetch("/join_room",{
+            method: "GET",
+            credentials: "include" 
+        })
+        .then(res=>res.json())
+        .then(data=>{
+            window.location.href=data.redirect;
+        })
+
+    })
+
+    document.getElementById("create_room").addEventListener("click",()=>{
+
+        fetch("/create_room",{
+            method: "GET",
+            credentials: "include"
+        })
+        .then(res=>res.json())
+        .then(data=>{
+            window.location.href=data.redirect;
+        })
+
+    })
+
+
+
+
+</script>
+
+
+
+</html>
