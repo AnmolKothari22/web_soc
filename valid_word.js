@@ -15933,6 +15933,7 @@ function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+
  function validator(wor){
 
     if(word_set.has(wor)){
@@ -15947,7 +15948,6 @@ function getRandomInt(min, max) {
 
     let r=getRandomInt(1,15000);
    
-
     return word_array[r];
 
 }

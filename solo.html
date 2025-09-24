@@ -52,18 +52,40 @@
 
    let inp=document.getElementById("inp1");
    let s=1;
-   const word="SHEEP";
-   
-   const set=new Set();
 
-   for(let i=0;i<5;i++){
-    set.add(word[i]);
-   }
+    async function fetchWord() {
+        let word2 = "SHEEP";
+        const response = await fetch("/get_random");
+        const data = await response.json();
+        word2 = data.wor;
+        console.log(word2); // fetched value
+        return word2.toUpperCase();
+    }
+
+    function convert_to_set(word) {
+        const set=new Set();
+        for(let i=0;i<5;i++){
+            set.add(word[i]);
+        }
+        return set;
+    }
+
+    let word="SHEEP";
+    let set=new Set(); 
+    async function doer() {
+        const word2 = await fetchWord(); // wait for fetchWord to resolve
+        console.log(word2);
+        set = convert_to_set(word2);
+        word=word2;
+        console.log("set: ",set);
+    }
+
+    doer();
+   
+
 
 
    inp.addEventListener("input",(ev)=>{
-       
-
         const st=ev.target.value;
         if( st.length>5){
             const up = st.slice(0,5);
@@ -80,8 +102,10 @@
 
 
    document.getElementById("submit").addEventListener("click",()=>{
+    
     s++;
     const st=document.getElementById("inp1").value;
+    console.log("user submited " ,st,"real word ",word);
     if(st.length<5){
         document.getElementById("shower").innerText="plz type only 5 letter word";
         console.log("hii");
@@ -100,6 +124,7 @@
 
    for(let index=0;index<5;index++){
         
+        console.log("checker: ",st[index]," ",word[index]);
         const tem=document.createElement("div");
         tem.style.fontSize="24px";
         tem.innerText=st[index];
@@ -111,7 +136,7 @@
             tem.style.color="blue";
         }
         master.appendChild(tem);
-        console.log(tem);
+      //  console.log(tem);
 
    }
 

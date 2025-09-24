@@ -8,10 +8,12 @@ const {Server}=require("socket.io");
 const http=require("http");
 const server = http.createServer(app);
 const io=new Server(server);
+
+
 //
 require('dotenv').config();
 //
-const {validator,rand_word} =require("./valid_word.js");
+const {rand_word,validate} =require("./valid_word.js");
 //io
 
 
@@ -220,6 +222,19 @@ app.get("/chooser.html",verify_auth,async (req,res)=>{
      res.sendFile(path.join(__dirname, `chooser.html`));
 
 })
+
+
+
+//word getter
+
+app.get("/get_random",(req,res)=>{
+  const wor=rand_word();
+  console.log(wor);
+  res.json({wor:wor});
+ 
+})
+
+
 
 
 server.listen(port, () => {
