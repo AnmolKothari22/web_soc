@@ -63,6 +63,8 @@
     const socks=io();
     socks.emit("join-room",localStorage.getItem("room_name"));
 
+    console.log("users room: ",localStorage.getItem("room_name"));
+
     socks.on("other_won",()=>{
         console.log("yes other won");
         const popupOverlay2 = document.getElementById('popupOverlay2');
@@ -74,13 +76,16 @@
 
    let inp=document.getElementById("inp1");
    let s=1;
-   const word="SHEEP";
-   
-   const set=new Set();
+   let word="SHEEP";
+   let set=new Set;
 
-   for(let i=0;i<5;i++){
-    set.add(word[i]);
-   }
+   socks.on("selected",({ s_word, s_word_set })=>{
+    console.log("received word");
+    word=s_word;
+    set=new Set(s_word_set);
+   })
+
+
 
 
    inp.addEventListener("input",(ev)=>{

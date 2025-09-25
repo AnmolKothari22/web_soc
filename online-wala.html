@@ -58,7 +58,7 @@
     //timer and pop up
 
     const socks=io();
-     socks.emit("create-room",localStorage.getItem("room_name"));
+    socks.emit("create-room",localStorage.getItem("room_name"));
 
     socks.on("other_won",()=>{
         const popupOverlay2 = document.getElementById('popupOverlay2');
@@ -94,35 +94,55 @@
       }
     }, 1000);
 
+    //------------------function for random_word---------------
+
+    async function fetchWord() {
+        let word2 = "SHEEP";
+        const response = await fetch("/get_random");
+        const data = await response.json();
+        word2 = data.wor;
+        console.log(word2); // fetched value
+        return word2.toUpperCase();
+    }
+
+    async function convert_to_set(word) {
+        const set2=new Set();
+        for(let i=0;i<5;i++){
+            set2.add(word[i]);
+        }
+        return set2;
+    }
+
+    let word="SHEEP";
+    let set2=new Set(); 
+    async function doer() {
+        const word2 = await fetchWord(); // wait for fetchWord to resolve
+        console.log(word2);
+        set2 = await convert_to_set(word2);
+        word=word2;
+        console.log("set: ",set2);
+    }
+    //-----------------------------------------------------------
 
     socks.on("startgame", ()=>{
-
         console.log("yes i received");
-        
+
+        doer()
+            .then(()=>{
+                socks.emit("selected_word",{room_name:localStorage.getItem("room_name"),s_word:word,s_word_set:set2})
+        })
         popupOverlay.style.display = 'none';
         clearInterval(interval);
     });
 
-
-  
-
-
-
 </script>
-
 
 
 <script>
 
    let inp=document.getElementById("inp1");
    let s=1;
-   const word="SHEEP";
-   
-   const set=new Set();
-
-   for(let i=0;i<5;i++){
-    set.add(word[i]);
-   }
+  
 
 
    inp.addEventListener("input",(ev)=>{
@@ -173,7 +193,7 @@
             tem.style.color="green";
             co++;
         }
-        else if(set.has(st[index])){
+        else if(set2.has(st[index])){
             tem.style.color="blue";
         }
         master.appendChild(tem);

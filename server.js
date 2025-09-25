@@ -38,6 +38,14 @@ io.on("connection",(client)=>{
 
   });
 
+  client.on("selected_word",({room_name,s_word,s_word_set})=>{
+    console.log("word sended to",{room_name,s_word,s_word_set});
+    io.to(room_name).emit("selected",{s_word,s_word_set});
+
+  })
+
+
+
 
 
 
