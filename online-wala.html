@@ -115,6 +115,7 @@
 
     let word="SHEEP";
     let set2=new Set(); 
+
     async function doer() {
         const word2 = await fetchWord(); // wait for fetchWord to resolve
         console.log(word2);
@@ -129,7 +130,8 @@
 
         doer()
             .then(()=>{
-                socks.emit("selected_word",{room_name:localStorage.getItem("room_name"),s_word:word,s_word_set:set2})
+                console.log("this is the set being sended ",set2);
+                socks.emit("selected_word",{room_name:localStorage.getItem("room_name"),s_word:word,s_word_set:Array.from(set2)})
         })
         popupOverlay.style.display = 'none';
         clearInterval(interval);
