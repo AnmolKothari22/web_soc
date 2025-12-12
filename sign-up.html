@@ -37,9 +37,17 @@
         <div class="stra">
             <button id="submitt" style="color: black; border-radius: 20px; min-width:80px; background-color: rgb(240, 173, 234);" >Submit</button>
         </div>
+        <div class="stra">OR</div>
+
+
+         <div class="stra">
+            <a href="/auth/google">sign-in with Google</a>
+        </div>
+
         <div></div>
 
     </div>
+      <div class="stra" , id="show_er"></div>
     
 
 
@@ -62,7 +70,16 @@
 
         .then(data=>data.json())
         .then(data=>{
-            window.location.href=data.redirect;
+            if(data.mess=="user_found"){
+                const show_er=document.getElementById("show_er");
+                show_er.style.color="red";
+                show_er.innerText=`user with username: ${name} already exist`;
+                document.getElementById("username").value="";
+                document.getElementById("password").value="";
+            }
+            else{
+                window.location.href=data.redirect;
+            }
         })
 
     })
